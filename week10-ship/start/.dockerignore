@@ -1,0 +1,10 @@
+# TODO 4a: list what must NOT go into the image: .env, .git, .github, .venv,
+# __pycache__, *.pyc and *.db. One per linne
+
+.env
+.git
+.github
+.venv
+__pycache__
+*.pyc
+*.db

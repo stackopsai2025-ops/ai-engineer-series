@@ -1,0 +1,21 @@
+# Run the agent locally the way it will run in production:
+#
+#   STAFF_API_KEY=pick-a-long-secret-value FAKE_LLM=1 APP_ENV=dev docker compose up --build
+#
+# FAKE_LLM=1 uses the free pretend model, so no Anthropic key is needed.
+services:
+  agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      STAFF_API_KEY: ${STAFF_API_KEY:?Set STAFF_API_KEY first}
+      FAKE_LLM: ${FAKE_LLM:-0}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      REFUND_TODAY: ${REFUND_TODAY:-}
+    volumes:
+      - agent-data:/data   # the database survives restarts
+
+volumes:
+  agent-data:

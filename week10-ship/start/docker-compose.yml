@@ -1,0 +1,22 @@
+# TODO 4b: a compose file so you can run the container with one command.
+# One service called "agent": build the current folder, publish port 8000:8000, and pass
+# these environment variables through from your shell:
+#     APP_ENV (default dev)   STAFF_API_KEY (required: use ${STAFF_API_KEY:?message})
+#     FAKE_LLM (default 0)    ANTHROPIC_API_KEY (default empty)   REFUND_TODAY (default empty)
+# Add a named volume "agent-data" mounted at /data, so the database survives restarts.
+services:
+  agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      STAFF_API_KEY: ${STAFF_API_KEY:?Set STAFF_API_KEY first}
+      FAKE_LLM: ${FAKE_LLM:-0}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      REFUND_TODAY: ${REFUND_TODAY:-}
+    volumes:
+      - agent-data:/data
+
+volumes:
+  agent-data:
