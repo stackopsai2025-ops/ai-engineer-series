@@ -44,11 +44,36 @@ jobs:
         if: failure()
         run: docker logs agent
 
-  # TODO 5b: add a job "docker" that needs "test". It builds the image (docker build -t agent:ci .),
-  # starts it with -e APP_ENV=dev -e FAKE_LLM=1 -e STAFF_API_KEY=ci-only-not-a-secret, waits for
-  # /ready, checks /health, and checks that /orders/ORD-1001 WITHOUT a key returns 401.
 
   # TODO 6: add a job "deploy". Only on a push to main, needs test and docker, environment: production,
   # permissions id-token: write (so GitHub can prove who it is to AWS: no stored AWS keys).
   # Steps: configure-aws-credentials (role from vars.AWS_DEPLOY_ROLE_ARN), amazon-ecr-login,
   # docker build and push with the commit sha as the tag, then update the ECS Express Mode service.
+  deploy:
+    needs: [test, docker]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push the image (tagged with the commit)
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/${ECR_REPOSITORY}:${GITHUB_SHA}"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Roll the service to the new image
+        run: |
+          aws ecs update-express-gateway-service \
+            --service-arn "${{ vars.ECS_SERVICE_ARN }}" \
+            --primary-container "{\"image\":\"${IMAGE}\"}" \
+            --monitor-resources
