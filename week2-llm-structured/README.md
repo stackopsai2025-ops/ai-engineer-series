@@ -6,6 +6,8 @@ Last week you wrote Python that talks to an order API. This week the AI model
 arrives. You'll send a customer's message to a language model and get back
 **structured data your code can trust**, even when the model replies badly.
 
+Watch Video: https://youtu.be/1ofhkGJoMoA?si=r2qaW2PHP3SYlP0u
+
 **Done when:** `python check.py start` says all 16 checks passed, and
 `python app.py "I want to return my headphones"` prints a structured request.
 

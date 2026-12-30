@@ -1,0 +1,81 @@
+# Week 10: on every push, test the agent, build the image, and (on main) deploy.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      # The Week 8 payoff: the evals run on every push. If the pass rate drops below 90%
+      # or a case that used to pass now fails, this step exits non-zero and the build goes red.
+      - name: Run the evals
+        run: python run_evals.py --baseline baseline.json --min-pass 0.9
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the image
+        run: docker build -t agent:ci .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name agent -p 8000:8000 \
+            -e APP_ENV=dev -e FAKE_LLM=1 -e STAFF_API_KEY=ci-only-not-a-secret agent:ci
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8000/ready && break
+            sleep 1
+          done
+          curl -fs http://localhost:8000/health
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/orders/ORD-1001)
+          test "$code" = "401"   # no key, no data
+      - name: Show the container logs if something failed
+        if: failure()
+        run: docker logs agent
+
+  deploy:
+    # Only on main, only after the tests and the image pass, and only after a person approves
+    # (set "Required reviewers" on the "production" environment in the repo settings).
+    needs: [test, docker]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write   # lets GitHub prove who it is to AWS: no AWS keys are stored anywhere
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push the image (tagged with the commit)
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/${ECR_REPOSITORY}:${GITHUB_SHA}"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Roll the service to the new image
+        run: |
+          aws ecs update-express-gateway-service \
+            --service-arn "${{ vars.ECS_SERVICE_ARN }}" \
+            --primary-container "{\"image\":\"${IMAGE}\"}" \
+            --monitor-resources

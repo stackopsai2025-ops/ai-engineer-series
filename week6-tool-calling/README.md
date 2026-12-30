@@ -2,7 +2,7 @@
 
 Part of the **AI Engineer** series. Until now, our code decided which function to run: if the message had an order number we looked it up, if it was a policy question we searched. This week the **model decides**. We give it tools, and it chooses which to use, in what order, and when it has enough to answer. That is the step from a chatbot to an **agent**.
 
-Watch the video: `WEEK_6_VIDEO_LINK`
+Watch the video: `https://youtu.be/V42wHByyI_o?si=yl03bu_PYP0zOeV2`
 
 ## What you build
 

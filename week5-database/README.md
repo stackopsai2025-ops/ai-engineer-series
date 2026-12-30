@@ -2,7 +2,7 @@
 
 Part of the **AI Engineer** series. Until now, everything our agent did was forgotten the moment a request ended, and orders lived in a fake API. This week the agent gets a **database**: it stores orders, remembers every request it understood, and keeps every answer it gave.
 
-Watch the video: `WEEK_5_VIDEO_LINK`
+Watch the video: `https://youtu.be/JbBnXQTfhKo?si=ZnSjmMYuMpnMRcX1`
 
 ## What you build
 

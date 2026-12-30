@@ -2,7 +2,7 @@
 
 Part of the **AI Engineer** series. This week you turn the Week 2 extractor into a **web service** and learn **async**, so many slow model calls can run at the same time.
 
-Watch the video: `WEEK_3_VIDEO_LINK`
+Watch the video: `https://youtu.be/xSJsSf-niio?si=SKjR6Q5cQFpREWxU`
 
 ## What you build
 

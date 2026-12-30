@@ -2,7 +2,7 @@
 
 Part of the **AI Engineer** series. For nine weeks the agent has only run on your laptop. This week we package it so it runs the same everywhere, make GitHub test it on every change, and set up a deploy to AWS that only happens when the tests pass and a person says yes.
 
-Watch the video: `WEEK_10_VIDEO_LINK`
+Watch the video: `https://youtu.be/VHpyNOh6Ypc`
 
 ## The one idea
 

@@ -2,7 +2,7 @@
 
 Part of the **AI Engineer** series. Until now we judged the agent by trying a few messages and thinking "that looks fine". That stops working the moment you change a prompt, a tool description or a rule: how do you know you did not break something three weeks ago? This week we measure. An **eval** is a list of customer messages, a description of what a good result looks like, and a score.
 
-Watch the video: `WEEK_8_VIDEO_LINK`
+Watch the video: `https://youtu.be/cUVkNYGTDYw?si=0IDkNc9ehO4qD0D-`
 
 ## What you build
 

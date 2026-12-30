@@ -6,6 +6,8 @@ This week has no AI yet. You'll write a Python program that talks to an API:
 it looks up an order, lists orders, and requests a return with an API key. It
 handles every way a request can fail, and never shows a raw error.
 
+Watch Video: https://youtu.be/AMW47AvatsE?si=aL_bHaSX7dt-4yWc
+
 **Done when:** `python check.py start` says all 11 checks passed.
 
 ## What's here

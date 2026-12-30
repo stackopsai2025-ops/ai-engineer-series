@@ -4,7 +4,7 @@ Part of the **AI Engineer** series. In Week 6 the agent got tools, but all of th
 
 So the agent can only **request** a refund. Plain code checks the rules. A **person** approves or rejects it. Only then does anything change.
 
-Watch the video: `WEEK_7_VIDEO_LINK`
+Watch the video: `https://youtu.be/gCQXYq6cScc?si=xNI8Gm2UnD6Yq_z-`
 
 ## What you build
 

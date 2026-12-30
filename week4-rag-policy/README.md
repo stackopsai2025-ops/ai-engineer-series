@@ -2,7 +2,7 @@
 
 Part of the **AI Engineer** series. This week the agent learns to answer questions from **your own documents** instead of guessing. That technique is called **RAG**: retrieval augmented generation.
 
-Watch the video: `WEEK_4_VIDEO_LINK`
+Watch the video: `https://youtu.be/Tn7BxyBAgg8?si=eqYymKM_JmfanTxi`
 
 ## What you build
 

@@ -2,7 +2,7 @@
 
 Part of the **AI Engineer** series. Last week the evals found a real hole: ask the agent to "list all orders" and it lists every customer's orders. The agent has no idea who it is talking to. This week we fix that, and we close the other open doors: the approval endpoints from Week 7 have no login at all.
 
-Watch the video: `WEEK_9_VIDEO_LINK`
+Watch the video: `https://youtu.be/Rc5VtfUt5nI?si=sDwjj4drkv06hUvN`
 
 ## The one rule
 
